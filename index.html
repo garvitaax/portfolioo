@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garvita Goswami | Data Analyst Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050505;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(255, 77, 77, 0.1) 0%, transparent 50%);
+        }
+
+        .skill-card {
+            background: rgba(22, 22, 22, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-card:hover {
+            border-color: #FF4D4D;
+            transform: translateY(-5px);
+            background: rgba(255, 77, 77, 0.03);
+        }
+
+        .project-card {
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover {
+            border-color: #FFD166;
+            transform: scale(1.02);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF4D4D 0%, #f43f5e 100%);
+            box-shadow: 0 4px 20px rgba(255, 77, 77, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 25px rgba(255, 77, 77, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .highlight-text {
+            background: linear-gradient(to right, #FF4D4D, #FFD166);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF4D4D;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-extrabold tracking-tighter">GARVITA<span class="text-[#FF4D4D]">.</span></h1>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                <a href="#about" class="hover:text-[#FF4D4D] transition-colors">About</a>
+                <a href="#skills" class="hover:text-[#FF4D4D] transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-[#FF4D4D] transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-[#FF4D4D] transition-colors">Contact</a>
+            </div>
+
+            <button class="md:hidden text-white" id="menu-toggle">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden">
+        <div class="absolute inset-0 hero-gradient"></div>
+        
+        <div class="max-w-5xl w-full text-center relative z-10">
+            <div id="hero-content">
+                <span class="inline-block py-1 px-3 rounded-full bg-red-500/10 text-[#FF4D4D] text-xs font-bold tracking-widest uppercase mb-6 border border-red-500/20">
+                    Available for Opportunities
+                </span>
+                <h2 class="text-5xl md:text-8xl font-black mb-6 leading-tight tracking-tighter">
+                    Hi, I'm <span class="highlight-text">Garvita Goswami</span>
+                </h2>
+                <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Data Analyst specializing in <span class="text-white font-semibold">Python</span>, <span class="text-white font-semibold">SQL</span>, and <span class="text-white font-semibold">Machine Learning</span>. I transform raw datasets into clear, actionable business insights.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#projects" class="btn-primary px-8 py-4 rounded-full font-bold text-white text-sm uppercase tracking-wider">
+                        Explore Projects
+                    </a>
+                    <a href="#contact" class="px-8 py-4 rounded-full border border-white/10 hover:bg-white/5 transition-all font-bold text-white text-sm uppercase tracking-wider">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-30">
+            <i data-lucide="chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-[#080808]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-3xl font-bold">Bridging the gap between <span class="text-[#FF4D4D]">Data</span> and <span class="text-[#FFD166]">Decision</span></h3>
+                    <p class="text-slate-400 leading-relaxed text-lg">
+                        I am a Computer Science student with a deep fascination for the stories hidden within data. My journey in technology is driven by the desire to solve complex problems through logic and statistical rigor.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed text-lg">
+                        Whether it's building automated library systems or analyzing global music trends, I focus on creating <span class="text-white font-medium italic">meaningful patterns</span> that drive real-world impact.
+                    </p>
+                </div>
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-[#FF4D4D] to-[#FFD166] rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative bg-[#111] p-8 rounded-2xl border border-white/5">
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="p-4 border border-white/5 rounded-xl bg-white/5">
+                                <h4 class="text-2xl font-bold text-[#FF4D4D]">3+</h4>
+                                <p class="text-xs text-slate-500 uppercase font-bold tracking-widest mt-1">Core Areas</p>
+                            </div>
+                            <div class="p-4 border border-white/5 rounded-xl bg-white/5">
+                                <h4 class="text-2xl font-bold text-[#FFD166]">SQL</h4>
+                                <p class="text-xs text-slate-500 uppercase font-bold tracking-widest mt-1">Mastery</p>
+                            </div>
+                            <div class="p-4 border border-white/5 rounded-xl bg-white/5">
+                                <h4 class="text-2xl font-bold text-[#FF4D4D]">Python</h4>
+                                <p class="text-xs text-slate-500 uppercase font-bold tracking-widest mt-1">Specialist</p>
+                            </div>
+                            <div class="p-4 border border-white/5 rounded-xl bg-white/5">
+                                <h4 class="text-2xl font-bold text-[#FFD166]">ML</h4>
+                                <p class="text-xs text-slate-500 uppercase font-bold tracking-widest mt-1">Focus</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <div>
+                    <span class="text-[#FF4D4D] text-xs font-bold tracking-[0.3em] uppercase">Expertise</span>
+                    <h2 class="text-4xl md:text-5xl font-extrabold mt-2">Technical Arsenal</h2>
+                </div>
+                <p class="text-slate-500 max-w-sm md:text-right">
+                    Constantly evolving with the latest tools in data science and software engineering.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Programming -->
+                <div class="skill-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="code-2" class="text-[#FF4D4D]"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Programming</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-red-500"></div> Python</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-red-500"></div> SQL (PL/SQL)</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-red-500"></div> C Programming</li>
+                    </ul>
+                </div>
+
+                <!-- Data Analysis -->
+                <div class="skill-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="database" class="text-[#FFD166]"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Data Analysis</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div> Pandas & NumPy</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div> EDA</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-amber-500"></div> Data Cleaning</li>
+                    </ul>
+                </div>
+
+                <!-- Visualization -->
+                <div class="skill-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="bar-chart-3" class="text-blue-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Visualization</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div> Matplotlib</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div> Seaborn</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div> Power BI</li>
+                    </ul>
+                </div>
+
+                <!-- Tools -->
+                <div class="skill-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-6">
+                        <i data-lucide="terminal" class="text-emerald-400"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Tools</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> MySQL</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> Jupyter Notebook</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div> VS Code</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 bg-[#080808]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-[#FF4D4D] text-xs font-bold tracking-[0.3em] uppercase">Portfolio</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold mt-2">Selected Works</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[10px] font-bold tracking-tighter bg-[#FF4D4D]/10 text-[#FF4D4D] px-2 py-1 rounded">SQL / PL-SQL</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Digital Library System</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Automated library workflows using PL/SQL triggers and procedures. Features include automated fine calculation, book issuance tracking, and OTP-based authentication.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-slate-500">#Automation</span>
+                        <span class="text-xs text-slate-500">#Databases</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card p-8 rounded-3xl flex flex-col justify-between border-t-4 border-t-[#FFD166]">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[10px] font-bold tracking-tighter bg-amber-500/10 text-amber-500 px-2 py-1 rounded">PYTHON / NLP</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Spotify Data Engine</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Analyzing the pulse of music through big data. Employed NLP and advanced visualization techniques to uncover trends in streaming habits and genre popularity.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-slate-500">#DataViz</span>
+                        <span class="text-xs text-slate-500">#StreamingData</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card p-8 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-6">
+                            <span class="text-[10px] font-bold tracking-tighter bg-blue-500/10 text-blue-500 px-2 py-1 rounded">ML / STATISTICS</span>
+                            <i data-lucide="external-link" class="w-4 h-4 text-slate-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Workplace Wellness ML</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Conducted Exploratory Data Analysis and statistical testing to identify mental health patterns in corporate environments. Developed ML models for predictive wellness insights.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                        <span class="text-xs text-slate-500">#EDA</span>
+                        <span class="text-xs text-slate-500">#SocialImpact</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="bg-gradient-to-br from-[#111] to-[#0a0a0a] rounded-[3rem] border border-white/5 p-12 md:p-20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-[#FF4D4D] opacity-5 blur-[100px] -mr-32 -mt-32"></div>
+                
+                <div class="grid md:grid-cols-2 gap-12 relative z-10">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-black mb-6">Let's build something <span class="text-[#FF4D4D]">insightful</span>.</h2>
+                        <p class="text-slate-400 mb-10 text-lg">
+                            Always open to collaboration, freelance projects, or discussing data science trends.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-[#FF4D4D]/20 transition-colors">
+                                    <i data-lucide="mail" class="text-slate-400 group-hover:text-[#FF4D4D]"></i>
+                                </div>
+                                <span class="text-slate-300">garvitagoswami.05@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-[#FFD166]/20 transition-colors">
+                                    <i data-lucide="linkedin" class="text-slate-400 group-hover:text-[#FFD166]"></i>
+                                </div>
+                                <span class="text-slate-300">linkedin.com/in/garvita-goswami</span>
+                            </div>
+                            <div class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                                    <i data-lucide="github" class="text-slate-400 group-hover:text-white"></i>
+                                </div>
+                                <span class="text-slate-300">Garvita260605</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/5 p-8 rounded-3xl border border-white/5">
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Your Name" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-[#FF4D4D] outline-none transition-all">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Email Address" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-[#FF4D4D] outline-none transition-all">
+                            </div>
+                            <div>
+                                <textarea placeholder="How can I help you?" rows="4" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-[#FF4D4D] outline-none transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold uppercase tracking-widest text-xs">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-slate-500 text-sm">© 2026 Garvita Goswami. Crafted for Insights.</p>
+            <div class="flex gap-6">
+                <a href="#" class="text-slate-500 hover:text-white transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                <a href="#" class="text-slate-500 hover:text-white transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                <a href="#" class="text-slate-500 hover:text-white transition-colors"><i data-lucide="github" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Reveal
+        const heroTl = gsap.timeline();
+        heroTl.from("#hero-content > *", {
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power4.out"
+        });
+
+        // Scroll Reveals
+        gsap.utils.toArray('.skill-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 90%",
+                },
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                delay: i * 0.1
+            });
+        });
+
+        gsap.utils.toArray('.project-card').forEach((card) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+
+        // Navbar interaction
+        let lastScroll = 0;
+        window.addEventListener("scroll", () => {
+            const currentScroll = window.pageYOffset;
+            const nav = document.querySelector('nav');
+            if (currentScroll > 100) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Mobile Menu Logic (Simplified)
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const navLinks = document.querySelector('.md\\:flex');
+            navLinks.classList.toggle('hidden');
+            navLinks.classList.toggle('absolute');
+            navLinks.classList.toggle('top-full');
+            navLinks.classList.toggle('left-0');
+            navLinks.classList.toggle('w-full');
+            navLinks.classList.toggle('bg-black');
+            navLinks.classList.toggle('p-6');
+            navLinks.classList.toggle('flex-col');
+            navLinks.classList.toggle('space-y-4');
+            navLinks.classList.toggle('space-x-0');
+        });
+
+        // Form submission prevention (UI only)
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = "Message Sent!";
+            btn.style.background = "#10b981";
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = "";
+                e.target.reset();
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
